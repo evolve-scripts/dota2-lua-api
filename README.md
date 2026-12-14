@@ -35,8 +35,8 @@ As for examples, I would start from [enemy_hp.lua](examples/enemy_hp.lua) in the
 Q: Why does my saved hero variable stop working?
 A: Because an entity is valid for one frame only. Get it again each time.
 
-Q: Why is every enemy spell ready all the time?
-A: is_ready() works for your own abilities. The server doesn't send your client the cooldowns of enemy abilities, so on an enemy it always returns true. Count the enemy's cooldowns yourself from their casts.
+Q: Can I read an enemy's cooldowns?
+A: Partly. ab:cooldown() on an enemy ability arrives only while the hero is visible, and it changes in 1 s steps. In the fog it keeps the last value seen, and the fog edge can give one false read. is_ready() reads the same field. ab:cooldown_length(), ab:cast_point() and ab:special() read 0 on an enemy ability, so the time left after the fog has to be counted from the casts you saw.
 
 Q: Armor shows 0, is it broken?
 A: No, give it some ten seconds after launch.
