@@ -33,13 +33,14 @@ return s
 - [examples/enemy_hp.lua](examples/enemy_hp.lua)：敌人血量低于设定值时显示数字
 - [examples/incoming.lua](examples/incoming.lua)：可躲避弹道的命中倒计时
 - [examples/my_cooldowns.lua](examples/my_cooldowns.lua)：脚下显示自己冷却中的技能
+- [examples/enemy_cooldowns](examples/enemy_cooldowns)：用 enemy_cast 库在每个可见敌人脚下显示其技能冷却，“?”表示还没看到施法
 - [examples/rune_marks.lua](examples/rune_marks.lua)：神符标记
 - [examples/range_ring](examples/range_ring)：脚本包示例（pack.json、main.lua、lib/），画攻击距离和最远可用技能距离
 
 ## 注意事项
 
 - 实体对象只在当前帧有效，不要缓存，用前先 e:valid()
-- 敌方技能的 ab:cooldown() 只在该英雄可见时收到，以 1 秒为步长变化。进入迷雾后保持最后看到的值，迷雾边缘可能出现一次错误的读数。is_ready() 读的是同一个字段。敌方技能上的 ab:cooldown_length()、ab:cast_point() 和 ab:special() 返回 0，所以迷雾之后的剩余冷却得根据看到的施法自己算
+- 敌方技能的 ab:cooldown() 只在该英雄可见时收到，以 1 秒为步长变化。进入迷雾后保持最后看到的值，迷雾边缘可能出现一次错误的读数。is_ready() 读的是同一个字段。敌方技能上的 ab:cooldown_length()、ab:cast_point() 和 ab:special() 返回 0。考虑迷雾和已看到施法的剩余冷却由 enemy_cast 库计算：cooldown(unit, ab) 返回秒数和估算来源，还没看到过施法的技能返回 nil
 - 启动后约 10 秒内护甲、技能、gamerules 读出来是 0（血量和坐标正常）
 
 ## 不开游戏调试
