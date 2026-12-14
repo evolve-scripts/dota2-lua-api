@@ -386,7 +386,7 @@ Abilities and items are entities too, with their own methods: cooldown, mana, ra
 
 Read first:
 
-1. Cooldown, mana and cast phase replicate to the owner only. On someone else's hero an ability always looks ready — that is "we were not told", not "off cooldown".
+1. An enemy's ab:cooldown() arrives while he is visible and changes in 1 s steps. In the fog it keeps the last value seen, and the fog edge can give one false tick. ab:is_ready() reads the same field. ab:cooldown_length(), ab:cast_point() and ab:special() read 0 on someone else's ability.
 2. e:get_ability(name) hands back an invalid entity on a miss, not nil, and scans the snapshot on every call. Resolve once and keep it in a local.
 3. Whether a spell goes through BKB is ab:immunity_type() == 1, not a guess from the name.
 
