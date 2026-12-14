@@ -1,5 +1,5 @@
 -- your own abilities that are on cooldown, as a row of squares under the hero.
--- only your hero: cooldowns of other heroes are never sent to the client
+-- only your hero: an enemy's cooldown arrives only while he is visible, in 1 s steps
 
 local fx = require("lib/fx")
 local font = renderer.load_font("Verdana", 14)
