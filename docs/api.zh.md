@@ -386,7 +386,7 @@ Distance in world units, in 3D (height counts). Flat: e:position():distance2d(p)
 
 先看这几条:
 
-1. 敌人的 ab:cooldown() 在他可见时才会收到，以 1 秒为步长变化。进入迷雾后保持最后看到的值，迷雾边缘可能出现一次错误的读数。ab:is_ready() 读的是同一个字段。别人技能上的 ab:cooldown_length()、ab:cast_point() 和 ab:special() 返回 0。
+1. 敌人的 ab:cooldown() 在他可见时才会收到，以 1 秒为步长变化。进入迷雾后保持最后看到的值，迷雾边缘可能出现一次错误的读数。ab:is_ready() 读的是同一个字段。别人技能上的 ab:cooldown_length()、ab:cast_point() 和 ab:special() 返回 0。考虑迷雾和已看到施法的剩余冷却，由 lib/enemy_cast 的 cooldown(unit, ab) 计算。
 2. e:get_ability(name) 找不到时返回无效实体而不是 nil，并且每次调用都会扫描快照。只解析一次，存进局部变量。
 3. 技能能否穿透黑皇杖，看 ab:immunity_type() == 1，而不是按名称猜。
 
