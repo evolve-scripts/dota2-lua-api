@@ -2,7 +2,7 @@
 
 English · [Русский](README.ru.md) · [中文](README.zh.md)
 
-This is the public Lua API of evolve , together with a couple of example scripts which I hope will be useful to anyone who wants to write their own. Please note that evolve itself is a paid product. You will need to install it with the loader from the website, otherwise there is nothing here that you can actually run.
+This is the public Lua API of [evolve](https://evolve-scripts.online/en), together with a couple of example scripts which I hope will be useful to anyone who wants to write their own. Please note that evolve itself is a paid product. You will need to install it with the loader from the website, otherwise there is nothing here that you can actually run.
 
 ## How to install a script
 
