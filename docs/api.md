@@ -386,7 +386,7 @@ Abilities and items are entities too, with their own methods: cooldown, mana, ra
 
 Read first:
 
-1. An enemy's ab:cooldown() arrives while he is visible and changes in 1 s steps. In the fog it keeps the last value seen, and the fog edge can give one false tick. ab:is_ready() reads the same field. ab:cooldown_length(), ab:cast_point() and ab:special() read 0 on someone else's ability.
+1. An enemy's ab:cooldown() arrives while he is visible and changes in 1 s steps. In the fog it keeps the last value seen, and the fog edge can give one false tick. ab:is_ready() reads the same field. ab:cooldown_length(), ab:cast_point() and ab:special() read 0 on someone else's ability. lib/enemy_cast cooldown(unit, ab) counts what is left through the fog and from seen casts.
 2. e:get_ability(name) hands back an invalid entity on a miss, not nil, and scans the snapshot on every call. Resolve once and keep it in a local.
 3. Whether a spell goes through BKB is ab:immunity_type() == 1, not a guess from the name.
 
