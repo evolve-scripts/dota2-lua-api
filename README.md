@@ -36,7 +36,7 @@ Q: Why does my saved hero variable stop working?
 A: Because an entity is valid for one frame only. Get it again each time.
 
 Q: Why is every enemy spell ready all the time?
-A: The client doesn't get enemy cooldowns or mana at all, so you can't rely on is_ready() there.
+A: is_ready() works for your own abilities. The server doesn't send your client the cooldowns of enemy abilities, so on an enemy it always returns true. Count the enemy's cooldowns yourself from their casts.
 
 Q: Armor shows 0, is it broken?
 A: No, give it some ten seconds after launch.
