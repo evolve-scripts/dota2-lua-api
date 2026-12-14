@@ -28,7 +28,7 @@ A script is just a file which returns a table, and the client calls the function
 
 Function list: [docs/api.md](docs/api.md). It is generated from the [website documentation](https://evolve-scripts.online/en/docs), so if something looks odd there, it looks odd here too.
 
-As for examples, I would start from [enemy_hp.lua](examples/enemy_hp.lua) in the examples folder, because it is short and uses a menu slider. After that have a look at [incoming.lua](examples/incoming.lua) (it warns you about projectiles which you are able to dodge), at [my_cooldowns.lua](examples/my_cooldowns.lua) and at [rune_marks.lua](examples/rune_marks.lua). [enemy_cooldowns](examples/enemy_cooldowns) writes the cooldowns of each visible enemy under his hero, using the enemy_cast library. The [range_ring](examples/range_ring) folder is for the case when one file is not enough for you anymore.
+As for examples, I would start from [enemy_hp.lua](examples/enemy_hp.lua) in the examples folder, because it is short and uses a menu slider. After that have a look at [incoming.lua](examples/incoming.lua) (it warns you about projectiles which you are able to dodge), at [my_cooldowns.lua](examples/my_cooldowns.lua) and at [rune_marks.lua](examples/rune_marks.lua). [enemy_cooldowns](examples/enemy_cooldowns) writes the cooldowns of each visible enemy under his hero, using the enemy_cast library (in beta for now, scripts 0.10.304 and later; stable gets it with the next update). The [range_ring](examples/range_ring) folder is for the case when one file is not enough for you anymore.
 
 ## FAQ
 
@@ -36,7 +36,7 @@ Q: Why does my saved hero variable stop working?
 A: Because an entity is valid for one frame only. Get it again each time.
 
 Q: Can I read an enemy's cooldowns?
-A: Partly. ab:cooldown() on an enemy ability arrives only while the hero is visible, and it changes in 1 s steps. In the fog it keeps the last value seen, and the fog edge can give one false read. is_ready() reads the same field. ab:cooldown_length(), ab:cast_point() and ab:special() read 0 on an enemy ability. The enemy_cast library counts the time left through the fog and from the casts it saw: cooldown(unit, ab) returns the seconds and where they came from, and nil for a spell whose cast it has not seen yet.
+A: Partly. ab:cooldown() on an enemy ability arrives only while the hero is visible, and it changes in 1 s steps. In the fog it keeps the last value seen, and the fog edge can give one false read. is_ready() reads the same field. ab:cooldown_length(), ab:cast_point() and ab:special() read 0 on an enemy ability. The enemy_cast library counts the time left through the fog and from the casts it saw: cooldown(unit, ab) returns the seconds and where they came from, and nil for a spell whose cast it has not seen yet. The library is in beta for now (scripts 0.10.304 and later) and comes to stable with the next update.
 
 Q: Armor shows 0, is it broken?
 A: No, give it some ten seconds after launch.
